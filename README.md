@@ -1,1 +1,40 @@
-# TongHsing_kerrytj_InStockQuantityComparison
+大榮與同興庫存比對工具
+連結:https://jeterh.github.io/TongHsing_kerrytj_InStockQuantityComparison/
+
+這是一個基於 React 與 Vite 開發的自動化庫存核對系統，專門用於比對「大榮庫存表」與「同興庫存表」之間的數量差異。系統會自動進行 Group By 加總處理，並標示出數值不一致的品項。
+
+🚀 核心功能
+
+自動化加總：自動彙整 Excel 中重複出現的型號/代號數量。
+
+差異辨識：即時計算兩份表格間的數量差額，並以顏色標記異常（不一致）。
+
+彈性讀取：
+
+大榮表：讀取首列標題，匹配「商品型號」與「基準數量」。
+
+同興表：自動跳過前 6 列（從第 7 列標題開始讀取），匹配「貨品代號」與「副單位數量」。
+
+快速搜尋：支援透過型號或貨品代號即時篩選結果。
+
+響應式設計：支援桌面與行動裝置瀏覽。
+
+🛠️ 技術棧
+
+框架：React 18
+
+建置工具：Vite
+
+樣式：Tailwind CSS
+
+圖標：Lucide React
+
+Excel 處理：SheetJS (XLSX)
+
+⚠️ 注意事項
+
+請確保上傳的 Excel 檔案包含指定的欄位名稱，否則系統無法正確解析數據。
+
+建議使用現代瀏覽器（Chrome, Edge, Safari）以獲得最佳體驗。
+
+© 2024 庫存核對系統 - 專供內部流程使用
