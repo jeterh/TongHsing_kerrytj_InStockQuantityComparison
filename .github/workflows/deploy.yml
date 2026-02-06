@@ -3,20 +3,21 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main ]
-    
+
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-  
+  contents: write
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Install and Build
+        # 如果您的 package.json 在根目錄，維持原樣
+        # 如果在子資料夾，請取消下方這行的註解並修改資料夾名稱：
+        # working-directory: ./您的資料夾名稱 
         run: |
           npm install
           npm run build
@@ -24,4 +25,5 @@ jobs:
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: dist
+          folder: dist # 如果有子資料夾，這裡可能要改成 "資料夾名稱/dist"
+          branch: gh-pages
